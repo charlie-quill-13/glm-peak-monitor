@@ -59,7 +59,7 @@ body {
   <div class="multiplier" id="camp-mult"></div>
   <div class="countdown" id="camp-countdown"></div>
   <div class="meta" id="camp-window"></div>
-  <div class="meta">GLM-5.3-Flash only · Nov 24 – Dec 24, 2026 · charged at 50% of the base quota rate</div>
+  <div class="meta">GLM-5.3-Flash only · Nov 24, 2026 – Jan 31, 2027 · 50% of original rate: 0.2× off-peak / 0.6× peak</div>
 </div>
 <script>
 const PEAK_START = 6;   // 14:00 UTC+8 = 06:00 UTC
@@ -67,11 +67,12 @@ const PEAK_END = 10;    // 18:00 UTC+8 = 10:00 UTC
 // 3× peak windows are weekdays-only (UTC+8); weekends are 1× all day
 const isWeekendUTC = d => { const day = d.getUTCDay(); return day === 0 || day === 6; };
 // Standard deal unchanged (still in place)
-// Limited-time offer (Zai, Nov 24 2026): GLM-5.3-Flash charged at 50% of the base
-// quota rate (= 2× quota), Nov 24 – Dec 24 2026, 24/7, on top of the peak/off-peak schedule:
-// effective Flash rate = 1.5× base in weekday peak, 0.5× base off-peak/weekends.
-const CAMPAIGN_START = Date.UTC(2026, 10, 23, 16, 0, 0);  // Nov 24 00:00 UTC+8
-const CAMPAIGN_END   = Date.UTC(2026, 11, 24, 15, 59, 59); // Dec 24 23:59:59 UTC+8
+// Limited-time offer (Zai, Nov 24 2026, extended to Jan 31 2027): GLM-5.3-Flash
+// charged at 50% of its original rate (= 2× quota), 24/7. Published rates (docs z.ai
+// devpack usage-revision): Flash consumes 0.6× base in weekday peak, 0.2× off-peak/weekends
+// (halved from the original 1.2× / 0.4×).
+const CAMPAIGN_START = Date.UTC(2026, 10, 23, 16, 0, 0);   // Nov 24 00:00 UTC+8
+const CAMPAIGN_END   = Date.UTC(2027, 0, 31, 15, 59, 59);  // Jan 31 2027 23:59:59 UTC+8
 
 function update() {
   const now = new Date();
@@ -88,7 +89,7 @@ function update() {
       const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000);
       return `${d}d ${h}h ${Math.floor((ms % 3600000) / 60000)}m`;
     };
-    const effMult = (isPeak ? 3 : 1) * 0.5;
+    const effMult = isPeak ? 0.6 : 0.2;
     const effWhy = isPeak ? 'weekday peak' : (weekend ? 'weekend' : 'off-peak');
     camp.className = 'card campaign-card live';
     document.getElementById('camp-status').textContent = '⚡ FLASH PROMO LIVE';
@@ -101,7 +102,7 @@ function update() {
     document.getElementById('camp-status').textContent = 'FLASH PROMO · NOT STARTED';
     document.getElementById('camp-mult').textContent = '2× QUOTA';
     document.getElementById('camp-countdown').textContent = `Starts in ${fmtCd(CAMPAIGN_START - now)}`;
-    document.getElementById('camp-window').textContent = 'Nov 24 – Dec 24, 2026';
+    document.getElementById('camp-window').textContent = 'Nov 24, 2026 – Jan 31, 2027';
   } else {
     camp.style.display = 'none';
   }
